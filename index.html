@@ -340,6 +340,9 @@ body.dark #app .panel,body.dark #app .card,body.dark .auth,body.dark .auth-form,
 }
 body.dark input,body.dark select,body.dark textarea,body.dark .date-entry>input[type=text]{background:rgba(13,28,25,.55)!important;backdrop-filter:blur(12px)}
 @media(prefers-reduced-motion:reduce){body::before,body::after{transition:none}}
+</style><style id="theme-button-interaction-fix">
+#themeBtn{position:relative;z-index:20;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+#themeBtn:focus-visible{outline:3px solid rgba(137,184,156,.7);outline-offset:3px}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
@@ -387,7 +390,10 @@ function bindDateField(id,pickerId){const field=$(id),picker=$(pickerId);field.a
 bindDateField('date','datePicker');bindDateField('dueDate','dueDatePicker');
 document.querySelectorAll('[data-picker]').forEach(btn=>btn.addEventListener('click',()=>{let p=$(btn.dataset.picker);try{if(p.showPicker)p.showPicker();else p.click()}catch(e){p.click()}}));
 $('date').value=displayDate(localISODate());$('datePicker').value=localISODate();$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('em-theme',document.body.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('em-theme')==='dark')document.body.classList.add('dark');
+const themeButton=$('themeBtn');
+function applyTheme(mode){let dark=mode==='dark';document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';themeButton.textContent=dark?'☀️ Light Theme':'🌙 Dark Theme';themeButton.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('em-theme',dark?'dark':'light')}catch(e){}}
+let savedTheme='light';try{savedTheme=localStorage.getItem('em-theme')||'light'}catch(e){}applyTheme(savedTheme);
+themeButton.addEventListener('click',()=>applyTheme(document.body.classList.contains('dark')?'light':'dark'));
 async function getRate(){try{let c=JSON.parse(localStorage.getItem('em-rate')||'null');if(c&&Date.now()-c.at<21600000)rate=c.rate;else{let r=await fetch('https://open.er-api.com/v6/latest/SAR');let j=await r.json();rate=j.rates.BDT;localStorage.setItem('em-rate',JSON.stringify({rate,at:Date.now()}))} $('rate').textContent='1 SAR ≈ ৳'+rate.toFixed(2)+' (live reference rate)'}catch(e){rate=0;$('rate').textContent='Exchange rate unavailable'}render()}
 function openSignup(){ $('auth').classList.add('hidden');$('signupPage').classList.remove('hidden');$('createMsg').textContent='';$('newEmail').value=$('email').value;history.pushState({page:'signup'},'','#create-account');refreshAuthCooldown(); }
 function openSignin(message=''){ $('signupPage').classList.add('hidden');$('auth').classList.remove('hidden');$('email').value=$('newEmail').value||$('email').value;$('password').value='';$('authMsg').textContent=message;history.replaceState({page:'signin'},'',location.pathname+location.search); }
