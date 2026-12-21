@@ -1,1 +1,17 @@
-{"name":"Expense Manager","short_name":"Expenses","start_url":"./","scope":"./","display":"standalone","background_color":"#f3f6fb","theme_color":"#101827","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Expense Manager",
+  "short_name": "Expenses",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07152d",
+  "theme_color": "#07152d",
+  "icons": [
+    {
+      "src": "./icon.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
