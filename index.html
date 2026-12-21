@@ -310,6 +310,36 @@ body:not(.dark) textarea:focus,
 body:not(.dark) .date-entry>input[type=text]:focus{
  border-color:#9c987b!important;box-shadow:0 0 0 3px rgba(105,119,91,.10)!important
 }
+</style><style id="water-glass-month-theme">
+/* Full-page water glass atmosphere; month mood is updated from Monthly History */
+body{position:relative;isolation:isolate;min-height:100vh;background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(ellipse at 12% 16%,var(--month-glow,rgba(155,203,198,.32)),transparent 42%),
+ radial-gradient(ellipse at 88% 78%,var(--month-glow2,rgba(176,199,220,.28)),transparent 46%),
+ linear-gradient(135deg,var(--month-base,#e9f0ec),#dfe9e8 48%,#e9e7df);transition:background 1s ease}
+body::after{content:attr(data-motif);position:fixed;right:3vw;bottom:-9vh;z-index:-1;pointer-events:none;font-size:clamp(150px,29vw,390px);line-height:1;opacity:.105;filter:blur(1px);transform:rotate(-12deg);transition:opacity .6s ease}
+body:not(.dark){color:#33433d!important}
+body:not(.dark) .wrap{background:transparent!important}
+body:not(.dark) #app .panel,body:not(.dark) #app .card,body:not(.dark) .auth,body:not(.dark) .auth-form,body:not(.dark) .report-stat,body:not(.dark) .goal-card{
+ background:rgba(247,250,247,.43)!important;border:1px solid rgba(255,255,255,.66)!important;
+ box-shadow:0 12px 34px rgba(67,91,84,.09),inset 0 1px 0 rgba(255,255,255,.72)!important;
+ backdrop-filter:blur(19px) saturate(135%);-webkit-backdrop-filter:blur(19px) saturate(135%)
+}
+body:not(.dark) #app .overview-all .card:nth-child(4){background:rgba(48,91,70,.72)!important;backdrop-filter:blur(18px)}
+body:not(.dark) input,body:not(.dark) select,body:not(.dark) textarea,body:not(.dark) .date-entry>input[type=text]{
+ background:rgba(255,255,255,.34)!important;border:1px solid rgba(255,255,255,.72)!important;backdrop-filter:blur(12px)
+}
+body:not(.dark) button:not(.primary),body:not(.dark) .date-pick-btn{background:rgba(255,255,255,.36)!important;border-color:rgba(255,255,255,.68)!important;backdrop-filter:blur(12px)}
+body:not(.dark) #app>.top{background:rgba(53,91,72,.55)!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(20px)}
+body.dark::before{background:radial-gradient(ellipse at 12% 16%,var(--month-glow,rgba(64,132,124,.22)),transparent 42%),radial-gradient(ellipse at 88% 78%,var(--month-glow2,rgba(74,105,151,.2)),transparent 46%),linear-gradient(135deg,#101d1c,#172522 52%,#18202a)}
+body.dark::after{opacity:.075}
+body.dark #app .panel,body.dark #app .card,body.dark .auth,body.dark .auth-form,body.dark .report-stat,body.dark .goal-card{
+ background:rgba(24,42,37,.58)!important;border:1px solid rgba(194,226,211,.13)!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.055)!important;
+ backdrop-filter:blur(19px) saturate(125%);-webkit-backdrop-filter:blur(19px) saturate(125%)
+}
+body.dark input,body.dark select,body.dark textarea,body.dark .date-entry>input[type=text]{background:rgba(13,28,25,.55)!important;backdrop-filter:blur(12px)}
+@media(prefers-reduced-motion:reduce){body::before,body::after{transition:none}}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
@@ -374,9 +404,22 @@ $('add').onclick=add;
 async function remove(id){if(!confirm('Delete this transaction?'))return;let {error}=await db.from('expense_transactions').delete().eq('id',id);if(error)alert(error.message);else load()}
 function currentMonth(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function monthLabel(key){let [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+function setMonthlyAtmosphere(key){let m=Number(String(key||currentMonth()).slice(5,7)),themes=[
+['❄️','rgba(177,211,231,.36)','rgba(204,224,239,.3)','#e6eef1'],
+['💗','rgba(226,181,195,.32)','rgba(208,194,231,.28)','#eee5eb'],
+['🌸','rgba(190,220,190,.34)','rgba(236,196,208,.28)','#e8eee5'],
+['🌿','rgba(165,211,180,.34)','rgba(186,220,202,.28)','#e2eee7'],
+['🌼','rgba(225,218,159,.34)','rgba(175,213,192,.28)','#eeeddf'],
+['☀️','rgba(239,208,142,.34)','rgba(168,214,215,.28)','#f0ebdc'],
+['🌊','rgba(139,204,216,.36)','rgba(156,190,229,.3)','#e0edf0'],
+['🌻','rgba(227,202,135,.34)','rgba(181,211,175,.28)','#eeeadd'],
+['🍃','rgba(174,205,157,.34)','rgba(208,194,153,.28)','#e8ecdf'],
+['🍂','rgba(218,169,126,.34)','rgba(194,151,126,.28)','#eee5dc'],
+['🌧️','rgba(157,190,211,.34)','rgba(165,180,203,.3)','#e3e9ed'],
+['✨','rgba(190,187,218,.34)','rgba(222,190,170,.28)','#e9e6ed']][m-1];if(!themes)return;document.body.dataset.motif=themes[0];document.body.style.setProperty('--month-glow',themes[1]);document.body.style.setProperty('--month-glow2',themes[2]);document.body.style.setProperty('--month-base',themes[3]);document.body.dataset.month=String(m).padStart(2,'0')}
 async function loadClosures(){let {data,error}=await db.from('expense_month_closures').select('*').order('month_start',{ascending:false});if(error){$('msg').textContent='Month archive load error: '+error.message;return}closedMonths=data||[]}
 function render(){if(!user)return;let now=currentMonth(),current=items.filter(x=>x.date&&x.date.slice(0,7)===now),inc=current.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0),out=current.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount),0);$('balance').textContent=fmt(inc-out);$('income').textContent=fmt(inc);$('expense').textContent=fmt(out);$('balanceBdt').textContent=bdt(inc-out);$('incomeBdt').textContent=bdt(inc);$('expenseBdt').textContent=bdt(out);$('count').textContent=current.length;
-let monthKeys=[...new Set([now,...items.map(x=>x.date?x.date.slice(0,7):'').filter(Boolean),...closedMonths.map(x=>x.month_start.slice(0,7))])].sort().reverse();let select=$('monthSelect'),selected=select.value||now;select.innerHTML=monthKeys.map(m=>{let closed=closedMonths.some(x=>x.month_start.slice(0,7)===m);return '<option value="'+m+'">'+(closed?'🔒 Closed · ':m===now?'Current · ':'')+monthLabel(m)+'</option>'}).join('');if(monthKeys.includes(selected))select.value=selected;else select.value=now;selected=select.value;$('transactionTitle').textContent=(closedMonths.some(x=>x.month_start.slice(0,7)===selected)?'Closed Archive · ':selected===now?'This month · ':'Monthly History · ')+monthLabel(selected)+' · Transactions';
+let monthKeys=[...new Set([now,...items.map(x=>x.date?x.date.slice(0,7):'').filter(Boolean),...closedMonths.map(x=>x.month_start.slice(0,7))])].sort().reverse();let select=$('monthSelect'),selected=select.value||now;select.innerHTML=monthKeys.map(m=>{let closed=closedMonths.some(x=>x.month_start.slice(0,7)===m);return '<option value="'+m+'">'+(closed?'🔒 Closed · ':m===now?'Current · ':'')+monthLabel(m)+'</option>'}).join('');if(monthKeys.includes(selected))select.value=selected;else select.value=now;selected=select.value;setMonthlyAtmosphere(selected);$('transactionTitle').textContent=(closedMonths.some(x=>x.month_start.slice(0,7)===selected)?'Closed Archive · ':selected===now?'This month · ':'Monthly History · ')+monthLabel(selected)+' · Transactions';
 let closure=closedMonths.find(x=>x.month_start.slice(0,7)===selected),source=closure?(closure.snapshot?.transactions||[]):items.filter(x=>x.date&&x.date.slice(0,7)===selected),q=$('search').value.toLowerCase(),list=source.filter(x=>(x.category+' '+(x.note||'')+' '+x.date).toLowerCase().includes(q));$('rows').innerHTML=list.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.type)+'<br><span class="small">'+esc(x.category)+'</span></td><td>'+esc(x.note||'—')+'</td><td class="'+(x.type==='income'?'':'danger')+'">'+(x.type==='income'?'+':'−')+fmt(x.amount)+'<br><span class="small">'+bdt(x.amount)+'</span></td><td>'+(closure?'<span class="small">Archived</span>':'<button class="danger" data-del="'+x.id+'">Delete</button>')+'</td></tr>').join('');$('empty').classList.toggle('hidden',list.length>0);document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>remove(b.dataset.del));$('closeMonthBtn').disabled=!!closure;$('closeMonthBtn').textContent=closure?'Month Closed':'Close Month';$('closeMonthBtn').title=closure?'This month is archived and locked.':'Save and lock this month.';
 let months={};items.filter(x=>x.type==='expense').forEach(x=>{let m=x.date.slice(0,7);months[m]=(months[m]||0)+Number(x.amount)});let labels=Object.keys(months).sort().slice(-6);if(chart)chart.destroy();if(!window.Chart){$('msg').textContent='Dashboard loaded; chart library is unavailable.';return}chart=new Chart($('chart'),{type:'bar',data:{labels:labels.map(monthLabel),datasets:[{label:'Expenses (SAR)',data:labels.map(x=>months[x]),borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});renderExtras()}
 
