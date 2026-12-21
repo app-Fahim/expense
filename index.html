@@ -266,6 +266,50 @@ body.dark #date,body.dark #dueDate{
 body.dark .date-entry>input[type=text]{background:#19271f!important;color:#edf3e9!important;border-color:#465b49!important}
 body.dark .date-pick-btn{background:#2b4032!important;color:#e8d5ad!important}
 @media(max-width:760px){.date-entry>input[type=text]{font-size:16px!important;min-height:50px}}
+</style><style id="soft-eye-light-theme">
+/* Softer, low-glare light palette */
+body:not(.dark){
+ color-scheme:light!important;
+ --bg:#eae4d8!important;--panel:#f3eee4!important;--ink:#34382f!important;
+ --muted:#77776c!important;--line:#ddd4c3!important;
+ background:linear-gradient(135deg,#e9e3d7 0%,#eee8dc 55%,#e5ded0 100%)!important;
+ color:#34382f!important
+}
+body:not(.dark) .wrap{background:transparent!important}
+body:not(.dark) #app .panel,
+body:not(.dark) #app .card,
+body:not(.dark) .auth,
+body:not(.dark) .auth-form{
+ background:#f3eee4!important;border-color:#ddd4c3!important;
+ box-shadow:0 7px 22px rgba(64,57,43,.045)!important
+}
+body:not(.dark) #app .overview-all .card{background:#f3eee4!important}
+body:not(.dark) #app .overview-all .card:nth-child(4){
+ background:linear-gradient(145deg,#345744,#42634e)!important;color:#f3eee4!important
+}
+body:not(.dark) #app .overview-all .card:nth-child(4) .muted,
+body:not(.dark) #app .overview-all .card:nth-child(4) .small{color:#d9dfd3!important}
+body:not(.dark) #app>.top{background:linear-gradient(115deg,#304f3e,#45634d)!important}
+body:not(.dark) input,
+body:not(.dark) select,
+body:not(.dark) textarea,
+body:not(.dark) .date-entry>input[type=text]{
+ background:#eee8dc!important;color:#34382f!important;border-color:#d9cfbd!important
+}
+body:not(.dark) button:not(.primary),
+body:not(.dark) .date-pick-btn{background:#e9e2d5!important;color:#405b48!important;border-color:#d9cfbd!important}
+body:not(.dark) .goal-card,
+body:not(.dark) .report-stat{background:#eee8dc!important;border-color:#ddd4c3!important}
+body:not(.dark) .calendar-cell{background:#f3eee4!important;border-color:#ddd4c3!important}
+body:not(.dark) .auth-visual{background:linear-gradient(145deg,#e8dfce,#ddd2bd)!important}
+body:not(.dark) .auth-form input{background:#eee8dc!important}
+body:not(.dark) #app h3{color:#405744!important}
+body:not(.dark) input:focus,
+body:not(.dark) select:focus,
+body:not(.dark) textarea:focus,
+body:not(.dark) .date-entry>input[type=text]:focus{
+ border-color:#9c987b!important;box-shadow:0 0 0 3px rgba(105,119,91,.10)!important
+}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
