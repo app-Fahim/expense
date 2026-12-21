@@ -501,6 +501,12 @@ body:not(.is-authenticated) #app{display:none!important}
 body.is-authenticated #auth,body.is-authenticated #signupPage{display:none!important}
 body:not(.is-authenticated) #logoutBtn{display:none!important}
 </style>
+
+<style id="auth-hidden-priority-fix">
+/* The desktop sidebar uses #app display:grid!important; this keeps .hidden stronger. */
+#app.hidden{display:none!important}
+#auth.hidden,#signupPage.hidden{display:none!important}
+</style>
 </head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
