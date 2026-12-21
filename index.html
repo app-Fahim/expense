@@ -66,7 +66,55 @@ body.dark .card,body.dark .panel{border-color:#294039}
 body.dark #app .card:nth-child(1){background:#1b342b}
 @media(max-width:760px){.wrap{padding:16px}.auth{grid-template-columns:1fr;margin:28px auto;min-height:0}.auth-visual{padding:30px 28px;min-height:300px}.auth-mark{margin-bottom:28px}.auth-visual h1{font-size:48px}.auth-foot{padding-top:25px}.auth-form{padding:34px 27px}.auth-form .actions{grid-template-columns:1fr}.auth-form h2{font-size:30px}#app .layout{grid-template-columns:1fr}#app .grid{gap:10px}#app .card{padding:16px;min-height:120px}}
 @media(max-width:390px){#app .metric{font-size:19px}.auth-visual{min-height:280px}}
-.overview-all{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.overview-all .card{min-width:0;padding:15px 12px!important;min-height:112px!important}.overview-all .due-mini .metric{font-size:clamp(14px,1.35vw,20px)!important;white-space:nowrap}.overview-all .due-mini .muted{font-size:11px;white-space:nowrap}.overview-all .card .metric{font-size:clamp(16px,1.65vw,24px)!important;overflow-wrap:anywhere}@media(max-width:900px){.overview-all{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.overview-all{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-all .card{padding:13px!important;min-height:100px!important}}#app .overview-all{grid-template-columns:repeat(7,minmax(100px,1fr))!important;min-width:760px;gap:8px;flex-wrap:nowrap}#app .overview-all .card{padding:12px 10px!important;min-height:100px!important}#app .overview-all .due-mini .metric{font-size:clamp(12px,1.2vw,18px)!important}#app .overview-all .card .muted{font-size:10px}</style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
+.overview-all{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.overview-all .card{min-width:0;padding:15px 12px!important;min-height:112px!important}.overview-all .due-mini .metric{font-size:clamp(14px,1.35vw,20px)!important;white-space:nowrap}.overview-all .due-mini .muted{font-size:11px;white-space:nowrap}.overview-all .card .metric{font-size:clamp(16px,1.65vw,24px)!important;overflow-wrap:anywhere}@media(max-width:900px){.overview-all{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.overview-all{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-all .card{padding:13px!important;min-height:100px!important}}#app .overview-all{grid-template-columns:repeat(7,minmax(100px,1fr))!important;min-width:760px;gap:8px;flex-wrap:nowrap}#app .overview-all .card{padding:12px 10px!important;min-height:100px!important}#app .overview-all .due-mini .metric{font-size:clamp(12px,1.2vw,18px)!important}#app .overview-all .card .muted{font-size:10px}
+/* Signature dashboard refresh */
+:root{--bg:#eef3f0;--panel:#ffffff;--ink:#102b25;--muted:#71837b;--line:#dfe9e3;--accent:#b8f477;--green:#087b58}
+body{background:linear-gradient(135deg,#edf4ef 0%,#f6f8f5 48%,#eaf2ed 100%);background-attachment:fixed}
+.wrap{max-width:1400px}
+header.top{border-bottom:1px solid rgba(16,43,37,.1);position:relative}
+.brand{font-size:22px;font-weight:850;letter-spacing:-1px}
+#app{position:relative}
+#app>.top{padding:22px 24px;background:linear-gradient(115deg,#102e27,#194b3b);border-radius:24px;color:#f3fff7;box-shadow:0 18px 38px rgba(16,55,42,.16);overflow:hidden}
+#app>.top:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(190,255,159,.18);border-radius:50%;right:8%;top:-150px;box-shadow:0 0 0 28px rgba(190,255,159,.035),0 0 0 58px rgba(190,255,159,.025)}
+#app>.top h2{font-size:30px!important;color:#f4fff8}
+#app>.top .muted,#app>.top .rate{color:#c2d8ca}
+#app .overview-all{margin:16px 0 22px;padding:0 0 5px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9bb9a6 transparent}
+#app .overview-all .card{border:1px solid rgba(21,62,46,.08);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px rgba(23,58,43,.055);transition:transform .2s,box-shadow .2s;position:relative}
+#app .overview-all .card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(23,58,43,.1)}
+#app .overview-all .due-mini{background:linear-gradient(145deg,#fafff4,#eff9e9);border-color:#d9edce}
+#app .overview-all .due-mini:nth-child(2){background:linear-gradient(145deg,#effbf5,#e3f5eb)}
+#app .overview-all .due-mini:nth-child(3){background:linear-gradient(145deg,#fff8ee,#fff0dc)}
+#app .overview-all .due-mini .metric{color:#176b4e}
+#app .overview-all .due-mini:nth-child(3) .metric{color:#a65b19}
+#app .overview-all .card:nth-child(4){background:linear-gradient(145deg,#15382e,#205541);color:#f5fff7;border:0}
+#app .overview-all .card:nth-child(4) .muted,#app .overview-all .card:nth-child(4) .small{color:#c0d9ca}
+#app .overview-all .card:nth-child(4) .metric{color:#c5ff91}
+#app .overview-all .card:nth-child(5) .metric{color:#087b58}
+#app .overview-all .card:nth-child(6) .metric{color:#c05b48}
+#app .overview-all .card:nth-child(7) .metric{color:#4569a2}
+#app .layout{align-items:start}
+#app .panel{border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 12px 32px rgba(24,57,43,.055);border:1px solid rgba(21,62,46,.075)}
+#app h3{font-size:17px;font-weight:800;color:#183a2e}
+#app .panel hr{border-color:#e7eee9!important}
+#app button{border-radius:12px}
+#app .primary{background:#15382e;border-color:#15382e;color:#c7ff98}
+#app .primary:hover{background:#205541}
+#app input,#app select{background:#fbfdfb;border-color:#e1eae4}
+#app table tbody tr:hover{background:#f5faf6}
+#app table td{vertical-align:middle}
+#app .scroll{border-radius:12px}
+body.dark{background:radial-gradient(ellipse at 12% 0%,rgba(171,235,115,.09),transparent 30%),linear-gradient(135deg,#0a1712,#101f19 55%,#0b1813);background-attachment:fixed}
+body.dark #app>.top{background:linear-gradient(115deg,#102b23,#174332)}
+body.dark #app .panel{background:#14251e}
+body.dark #app h3{color:#e5f5e9}
+body.dark #app .overview-all .card{background:#172b22;border-color:#294438}
+body.dark #app .overview-all .due-mini{background:linear-gradient(145deg,#1a3326,#203b2c)}
+body.dark #app .overview-all .due-mini:nth-child(3){background:linear-gradient(145deg,#382b1c,#332719)}
+body.dark #app .overview-all .card:nth-child(4){background:linear-gradient(145deg,#173d30,#205541)}
+body.dark #app input,body.dark #app select{background:#0f1e17;border-color:#294438}
+body.dark #app table tbody tr:hover{background:#1b3026}
+@media(max-width:760px){#app>.top{padding:18px;border-radius:18px}#app>.top h2{font-size:25px!important}#app .overview-all{min-width:0!important}#app .overview-all .card{min-width:100px}#app .panel{padding:17px}}
+</style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
   <div class="auth-form"><div class="form-tag">PERSONAL FINANCE SPACE</div><h2>Welcome back<span>.</span></h2><p class="muted">Sign in to pick up right where you left off.</p><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"><div class="actions"><button type="button" class="primary" id="signin">Sign in <span aria-hidden="true">↗</span></button><button type="button" id="signup">Create account</button></div><p id="authMsg" class="small"></p><div class="secure-note">⌁ &nbsp; Your financial data stays private to your account.</div></div>
