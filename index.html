@@ -45,4 +45,20 @@ let months={};items.filter(x=>x.type==='expense').forEach(x=>{let m=x.date.slice
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('search').oninput=render;$('export').onclick=()=>{let csv='Date,Type,Category,Note,Amount SAR\n'+items.map(x=>[x.date,x.type,x.category,x.note,x.amount].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='expense-transactions.csv';a.click();URL.revokeObjectURL(a.href)};
 if(db)db.auth.onAuthStateChange((_event,session)=>{if(session&&!user)show(session.user)});if(db)db.auth.getSession().then(({data})=>{if(data.session)show(data.session.user)});getRate();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script><script>
+(function(){
+ function stripResend(){
+  document.querySelectorAll('body *').forEach(function(el){
+   if(el.children.length>0)return;
+   var t=(el.textContent||el.value||'').replace(/\s+/g,' ').trim().toLowerCase();
+   if(t.includes('resend') && t.includes('verification')){
+    var target=el.closest('button,a,[role="button"],input[type="button"],input[type="submit"]')||el;
+    target.remove();
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){stripResend();new MutationObserver(stripResend).observe(document.body,{childList:true,subtree:true,characterData:true});});
+ else {stripResend();new MutationObserver(stripResend).observe(document.body,{childList:true,subtree:true,characterData:true});}
+})();
+</script>
+</body></html>
