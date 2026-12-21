@@ -347,6 +347,88 @@ body.dark input,body.dark select,body.dark textarea,body.dark .date-entry>input[
 header.top{position:relative;z-index:50}
 #themeBtn{display:inline-flex!important;align-items:center;justify-content:center;min-height:42px;position:relative;z-index:1000;pointer-events:auto!important;cursor:pointer}
 #themeBtn:active{transform:scale(.97)}
+</style>
+<style id="aurora-liquid-glass-signature">
+/* Aurora Liquid Glass — visual-only theme layer */
+:root{--glass-edge:rgba(255,255,255,.68);--glass-shadow:rgba(53,77,66,.12)}
+body:not(.dark){background:transparent!important}
+body:not(.dark)::before{
+ background:
+ radial-gradient(ellipse at 12% 12%,var(--month-glow,rgba(155,203,198,.32)),transparent 43%),
+ radial-gradient(ellipse at 88% 78%,var(--month-glow2,rgba(176,199,220,.28)),transparent 48%),
+ radial-gradient(ellipse at 52% 110%,rgba(255,255,255,.55),transparent 48%),
+ linear-gradient(135deg,var(--month-base,#e9f0ec),#e8e8df 52%,#dfe9e8)!important;
+}
+body:not(.dark)::after{opacity:.075!important;filter:blur(2px) saturate(.8)!important}
+body:not(.dark) header.top{
+ border:1px solid rgba(255,255,255,.58)!important;border-radius:22px;padding:15px 18px!important;
+ background:rgba(255,255,255,.25)!important;backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 10px 35px rgba(64,83,73,.055),inset 0 1px rgba(255,255,255,.7)
+}
+body:not(.dark) #app>.top{
+ position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.23)!important;
+ background:linear-gradient(120deg,rgba(39,78,60,.92),rgba(67,111,82,.82))!important;
+ box-shadow:0 22px 55px rgba(39,78,60,.2),inset 0 1px rgba(255,255,255,.2)!important;
+ backdrop-filter:blur(20px);overflow:hidden
+}
+body:not(.dark) #app>.top:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(112deg,transparent 15%,rgba(255,255,255,.12) 48%,transparent 72%);
+ transform:translateX(-35%);animation:auroraSweep 12s ease-in-out infinite
+}
+body:not(.dark) #app .panel,body:not(.dark) #app .card,body:not(.dark) .auth,body:not(.dark) .auth-form,body:not(.dark) .report-stat,body:not(.dark) .goal-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.57),rgba(250,250,242,.32))!important;
+ border:1px solid rgba(255,255,255,.76)!important;
+ box-shadow:0 14px 38px rgba(61,81,69,.075),inset 0 1px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(255,255,255,.2)!important;
+ backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)
+}
+body:not(.dark) #app .overview-all .card{border-radius:20px!important;transition:transform .28s ease,box-shadow .28s ease,background .28s ease}
+body:not(.dark) #app .overview-all .card:hover{transform:translateY(-5px)!important;box-shadow:0 20px 38px rgba(54,83,65,.13),inset 0 1px rgba(255,255,255,.9)!important}
+body:not(.dark) #app .overview-all .card:nth-child(4){
+ background:linear-gradient(145deg,rgba(44,91,68,.92),rgba(68,119,86,.83))!important;
+ border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 15px 35px rgba(40,85,63,.2),inset 0 1px rgba(255,255,255,.25)!important
+}
+body:not(.dark) #app .layout>.panel,body:not(.dark) #app .extra-panel,body:not(.dark) #app .extra-grid>.panel,body:not(.dark) #app .report-panel{position:relative;overflow:hidden}
+body:not(.dark) #app .layout>.panel:before,body:not(.dark) #app .extra-panel:before,body:not(.dark) #app .extra-grid>.panel:before,body:not(.dark) #app .report-panel:before{
+ content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none
+}
+body:not(.dark) input,body:not(.dark) select,body:not(.dark) textarea,body:not(.dark) .date-entry>input[type=text]{
+ background:rgba(255,255,255,.43)!important;border:1px solid rgba(255,255,255,.84)!important;
+ box-shadow:inset 0 1px 3px rgba(75,88,76,.035),0 3px 12px rgba(68,83,71,.025)!important;
+ backdrop-filter:blur(14px)
+}
+body:not(.dark) input:focus,body:not(.dark) select:focus,body:not(.dark) textarea:focus,body:not(.dark) .date-entry>input[type=text]:focus{
+ background:rgba(255,255,255,.72)!important;border-color:rgba(92,139,105,.52)!important;box-shadow:0 0 0 4px rgba(102,151,112,.12),0 8px 20px rgba(65,94,72,.07)!important
+}
+body:not(.dark) button:not(.primary),body:not(.dark) .date-pick-btn{
+ background:rgba(255,255,255,.43)!important;border:1px solid rgba(255,255,255,.78)!important;
+ box-shadow:0 5px 15px rgba(61,78,65,.045),inset 0 1px rgba(255,255,255,.8)!important
+}
+body:not(.dark) button.primary,body:not(.dark) #app .primary{
+ background:linear-gradient(135deg,#294f3d,#416d50)!important;border:1px solid rgba(255,255,255,.18)!important;
+ color:#f5f4e9!important;box-shadow:0 9px 22px rgba(39,78,58,.22),inset 0 1px rgba(255,255,255,.18)!important
+}
+body:not(.dark) button{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+body:not(.dark) button:hover{filter:brightness(1.035);box-shadow:0 9px 20px rgba(61,78,65,.1)!important}
+body:not(.dark) #app h3{letter-spacing:-.045em}
+body.dark::before{
+ background:radial-gradient(ellipse at 12% 12%,rgba(90,150,125,.2),transparent 43%),
+ radial-gradient(ellipse at 88% 78%,rgba(90,126,169,.18),transparent 48%),
+ linear-gradient(135deg,#101d19,#15251f 52%,#17232a)!important
+}
+body.dark header.top{border:1px solid rgba(205,235,216,.1)!important;border-radius:20px;padding:14px 18px!important;background:rgba(19,38,30,.55)!important;backdrop-filter:blur(22px);box-shadow:0 12px 34px rgba(0,0,0,.12)}
+body.dark #app .panel,body.dark #app .card,body.dark .report-stat,body.dark .goal-card{
+ background:linear-gradient(145deg,rgba(30,54,43,.82),rgba(20,39,32,.78))!important;
+ border:1px solid rgba(205,235,216,.11)!important;box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.055)!important;
+ backdrop-filter:blur(22px) saturate(125%)
+}
+body.dark #app .overview-all .card:nth-child(4){background:linear-gradient(145deg,#244b39,#315d46)!important}
+body.dark input,body.dark select,body.dark textarea,body.dark .date-entry>input[type=text]{background:rgba(10,25,19,.56)!important;border-color:rgba(205,235,216,.13)!important}
+body.dark button:not(.primary),body.dark .date-pick-btn{background:rgba(33,57,46,.72)!important;border-color:rgba(205,235,216,.13)!important}
+body.dark button.primary,body.dark #app .primary{background:linear-gradient(135deg,#b9e58d,#8fc879)!important;color:#183323!important;border:0!important;box-shadow:0 9px 24px rgba(126,181,111,.16)!important}
+@keyframes auroraSweep{0%,100%{transform:translateX(-42%);opacity:.35}50%{transform:translateX(42%);opacity:.8}}
+@media(prefers-reduced-motion:reduce){body:not(.dark) #app>.top:before{animation:none}}
+@media(max-width:760px){body:not(.dark) header.top{padding:12px!important;border-radius:17px!important}body:not(.dark) #app .panel,body:not(.dark) #app .card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
