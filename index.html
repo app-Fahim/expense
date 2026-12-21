@@ -460,6 +460,20 @@ body.dark #app .module-page-title .module-symbol{background:rgba(35,59,45,.65);b
 #app .dashboard-chart canvas{width:100%!important;max-height:280px}
 body.dark #app .compare-item{background:rgba(10,25,19,.34);border-color:rgba(205,235,216,.1)}
 @media(max-width:620px){#app .compare-grid{grid-template-columns:1fr}#app .compare-item{padding:12px}#app .dashboard-chart{padding:15px!important}}
+</style><style id="expense-sidebar-navigation">
+@media(min-width:900px){
+ #app{display:grid!important;grid-template-columns:218px minmax(0,1fr);column-gap:22px;align-items:start}
+ #app .module-nav{grid-column:1;grid-row:1 / span 20;position:sticky;top:18px;display:flex;flex-direction:column;gap:7px;margin:0;padding:12px;border-radius:22px;min-height:calc(100vh - 36px);align-self:start}
+ #app .module-nav button{width:100%;min-height:52px;flex-direction:row;justify-content:flex-start;gap:13px;padding:0 14px;text-align:left;font-size:13px}
+ #app .module-nav button .nav-icon{width:24px;text-align:center;font-size:19px}
+ #app .module-page{grid-column:2;grid-row:1;min-width:0}
+ #app .module-page[hidden]{display:none!important}
+}
+@media(max-width:899px){
+ #app{display:block!important}
+ #app .module-nav{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:6px;margin:0 0 16px;padding:8px;scrollbar-width:thin}
+ #app .module-nav button{flex:0 0 auto;min-width:92px;min-height:54px}
+}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
