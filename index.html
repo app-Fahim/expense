@@ -343,6 +343,10 @@ body.dark input,body.dark select,body.dark textarea,body.dark .date-entry>input[
 </style><style id="theme-button-interaction-fix">
 #themeBtn{position:relative;z-index:20;pointer-events:auto;touch-action:manipulation;cursor:pointer}
 #themeBtn:focus-visible{outline:3px solid rgba(137,184,156,.7);outline-offset:3px}
+</style><style id="theme-button-dashboard-fix">
+header.top{position:relative;z-index:50}
+#themeBtn{display:inline-flex!important;align-items:center;justify-content:center;min-height:42px;position:relative;z-index:1000;pointer-events:auto!important;cursor:pointer}
+#themeBtn:active{transform:scale(.97)}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
@@ -393,7 +397,8 @@ $('date').value=displayDate(localISODate());$('datePicker').value=localISODate()
 const themeButton=$('themeBtn');
 function applyTheme(mode){let dark=mode==='dark';document.body.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';themeButton.textContent=dark?'☀️ Light Theme':'🌙 Dark Theme';themeButton.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('em-theme',dark?'dark':'light')}catch(e){}}
 let savedTheme='light';try{savedTheme=localStorage.getItem('em-theme')||'light'}catch(e){}applyTheme(savedTheme);
-themeButton.addEventListener('click',()=>applyTheme(document.body.classList.contains('dark')?'light':'dark'));
+themeButton.onclick=null;
+document.addEventListener('click',function(e){let b=e.target.closest('#themeBtn');if(!b)return;e.preventDefault();e.stopPropagation();applyTheme(document.body.classList.contains('dark')?'light':'dark')},true);
 async function getRate(){try{let c=JSON.parse(localStorage.getItem('em-rate')||'null');if(c&&Date.now()-c.at<21600000)rate=c.rate;else{let r=await fetch('https://open.er-api.com/v6/latest/SAR');let j=await r.json();rate=j.rates.BDT;localStorage.setItem('em-rate',JSON.stringify({rate,at:Date.now()}))} $('rate').textContent='1 SAR ≈ ৳'+rate.toFixed(2)+' (live reference rate)'}catch(e){rate=0;$('rate').textContent='Exchange rate unavailable'}render()}
 function openSignup(){ $('auth').classList.add('hidden');$('signupPage').classList.remove('hidden');$('createMsg').textContent='';$('newEmail').value=$('email').value;history.pushState({page:'signup'},'','#create-account');refreshAuthCooldown(); }
 function openSignin(message=''){ $('signupPage').classList.add('hidden');$('auth').classList.remove('hidden');$('email').value=$('newEmail').value||$('email').value;$('password').value='';$('authMsg').textContent=message;history.replaceState({page:'signin'},'',location.pathname+location.search); }
