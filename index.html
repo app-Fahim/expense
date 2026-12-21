@@ -2,8 +2,75 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Expense Manager</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script><script src="https://cdn.jsdelivr.net/npm/chart.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js'"></script>
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--ink:#182235;--muted:#6b7890;--line:#e5eaf2;--accent:#4263eb;--green:#15966a;--red:#d9485f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Segoe UI,sans-serif}body.dark{--bg:#0c1320;--panel:#151f30;--ink:#eef3ff;--muted:#a4b0c5;--line:#29364b}.wrap{max-width:1200px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:23px;font-weight:800}.muted{color:var(--muted)}button,input,select{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 12px;background:var(--panel);color:var(--ink)}button{cursor:pointer}.primary{background:var(--accent);color:white;border:0;font-weight:700}.danger{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.metric{font-size:25px;font-weight:800;margin-top:8px}.small{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid input,.formgrid select{width:100%}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.scroll{overflow:auto}.hidden{display:none!important}.auth{max-width:420px;margin:8vh auto}.rate{font-size:12px;color:var(--muted)}@media(max-width:760px){.wrap{padding:14px}.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.metric{font-size:20px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.card{padding:12px}}\n</style><script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}if("caches" in window){caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});}</script>
-</head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
-<section id="auth" class="panel auth"><h2>Welcome back</h2><p class="muted">Sign in or create your account to sync expenses across devices.</p><input id="email" type="email" autocomplete="email" placeholder="Email address" style="width:100%;margin:5px 0"><input id="password" type="password" autocomplete="current-password" placeholder="Password (min. 6 characters)" style="width:100%;margin:5px 0"><div class="actions"><button type="button" class="primary" id="signin">Sign in</button><button type="button" id="signup">Create account</button></div><p id="authMsg" class="small"></p></section>
+<style id="premium-ui">
+:root{--bg:#f2f5f4;--panel:#fff;--ink:#142522;--muted:#72817d;--line:#e4ebe7;--accent:#a8f06a;--green:#16865f;--red:#d94d62}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(168,240,106,.14),transparent 30%),#f2f5f4;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1320px;padding:28px 34px}
+header.top{padding:10px 2px 24px;border-bottom:1px solid rgba(20,37,34,.08)}
+.brand{font-size:21px;letter-spacing:-.8px;color:#142522}
+header .muted{font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+button,input,select{border-radius:13px;border:1px solid var(--line);padding:12px 14px;transition:border-color .2s,box-shadow .2s,transform .2s}
+input:focus,select:focus{outline:none;border-color:#79c84b;box-shadow:0 0 0 4px rgba(168,240,106,.2)}
+button{font-weight:650}
+button:hover{transform:translateY(-1px)}
+.primary{background:#142522;color:#c6ff9a;border:1px solid #142522;box-shadow:0 8px 20px rgba(20,37,34,.13)}
+.card,.panel{border:1px solid rgba(20,37,34,.07);border-radius:22px;box-shadow:0 10px 35px rgba(25,48,40,.045)}
+.auth{max-width:1040px;margin:7vh auto 5vh;padding:0;display:grid;grid-template-columns:1.02fr 1fr;overflow:hidden;background:#fff;min-height:500px}
+.auth-visual{position:relative;isolation:isolate;overflow:hidden;padding:54px 48px;background:#142b27;color:#f4fff8;display:flex;flex-direction:column;align-items:flex-start}
+.auth-visual:before{content:"";position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;right:-130px;top:80px;background:radial-gradient(circle,rgba(168,240,106,.25),rgba(168,240,106,0) 68%)}
+.auth-orbit{position:absolute;z-index:-1;width:290px;height:290px;border:1px solid rgba(200,255,174,.15);border-radius:50%;right:-65px;top:110px;box-shadow:0 0 0 35px rgba(200,255,174,.025),0 0 0 75px rgba(200,255,174,.02)}
+.auth-mark{width:46px;height:46px;border-radius:15px;background:#b8f58b;color:#142b27;display:grid;place-items:center;font-size:25px;font-weight:900;margin-bottom:52px;box-shadow:0 8px 30px rgba(168,240,106,.2)}
+.auth-kicker,.form-tag{font-size:10px;font-weight:800;letter-spacing:.18em}
+.auth-kicker{color:#b8f58b}
+.auth-visual h1{font-size:clamp(42px,5vw,62px);line-height:.98;letter-spacing:-.065em;margin:20px 0 16px;font-weight:780}
+.auth-visual h1 em{font-style:normal;color:#b8f58b}
+.auth-visual>p{max-width:300px;color:#b5c7bf;line-height:1.7;font-size:14px}
+.auth-foot{margin-top:auto;padding-top:45px;font-size:9px;letter-spacing:.12em;color:#9bb0a6;font-weight:700}
+.live-dot{display:inline-block;width:7px;height:7px;background:#b8f58b;border-radius:50%;margin-right:7px;box-shadow:0 0 0 4px rgba(184,245,139,.12)}
+.auth-form{padding:54px 52px;display:flex;flex-direction:column;justify-content:center}
+.form-tag{color:#75916f;margin-bottom:18px}
+.auth-form h2{font-size:35px;letter-spacing:-.055em;margin:0 0 8px}
+.auth-form h2 span{color:#8bd35d}
+.auth-form>.muted{font-size:13px;margin:0 0 32px}
+.auth-form label{font-size:10px;letter-spacing:.12em;font-weight:800;color:#6e8179;margin:14px 0 7px}
+.auth-form input{width:100%;background:#f8faf8;border-color:#e5ece7;padding:14px 15px}
+.auth-form .actions{display:grid;grid-template-columns:1fr 1fr;margin-top:22px}
+.auth-form .actions button{min-height:48px}
+.auth-form .actions .primary span{float:right}
+.auth-form #authMsg{min-height:18px;margin-top:13px}
+.secure-note{border-top:1px solid #edf1ee;padding-top:18px;margin-top:16px;color:#8a9992;font-size:11px}
+#app{padding-top:24px}
+#app h2{font-size:27px;letter-spacing:-.05em}
+#app h3{letter-spacing:-.035em}
+#app .grid{gap:16px;margin:22px 0}
+#app .card{position:relative;overflow:hidden;padding:22px 23px;min-height:135px}
+#app .card:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-35px;top:-40px;background:rgba(168,240,106,.15)}
+#app .card:nth-child(1){background:#142b27;color:#f4fff8}
+#app .card:nth-child(1) .muted,#app .card:nth-child(1) .small{color:#b5c7bf}
+#app .card:nth-child(1) .metric{color:#c6ff9a}
+#app .metric{font-size:29px;letter-spacing:-.055em}
+#app .layout{grid-template-columns:minmax(290px,.82fr) minmax(0,1.5fr);gap:18px}
+#app .panel{padding:23px}
+#app .formgrid{gap:11px}
+#app .actions button,#app .top button{font-size:12px}
+#app table th{font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+#app table td{padding:15px 8px}
+#app hr{border-color:var(--line)!important}
+body.dark{--bg:#0c1714;--panel:#14231e;--ink:#edf8f1;--muted:#9aafa4;--line:#294039;background:radial-gradient(ellipse at 8% 0%,rgba(168,240,106,.08),transparent 32%),#0c1714}
+body.dark header.top{border-color:rgba(220,255,235,.1)}
+body.dark .brand{color:#edf8f1}
+body.dark .auth{background:#14231e;border-color:#294039}
+body.dark .auth-form input{background:#0e1c17;border-color:#294039}
+body.dark .secure-note{border-color:#294039}
+body.dark .card,body.dark .panel{border-color:#294039}
+body.dark #app .card:nth-child(1){background:#1b342b}
+@media(max-width:760px){.wrap{padding:16px}.auth{grid-template-columns:1fr;margin:28px auto;min-height:0}.auth-visual{padding:30px 28px;min-height:300px}.auth-mark{margin-bottom:28px}.auth-visual h1{font-size:48px}.auth-foot{padding-top:25px}.auth-form{padding:34px 27px}.auth-form .actions{grid-template-columns:1fr}.auth-form h2{font-size:30px}#app .layout{grid-template-columns:1fr}#app .grid{gap:10px}#app .card{padding:16px;min-height:120px}}
+@media(max-width:390px){#app .metric{font-size:19px}.auth-visual{min-height:280px}}
+</style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
+<section id="auth" class="panel auth">
+  <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
+  <div class="auth-form"><div class="form-tag">PERSONAL FINANCE SPACE</div><h2>Welcome back<span>.</span></h2><p class="muted">Sign in to pick up right where you left off.</p><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"><div class="actions"><button type="button" class="primary" id="signin">Sign in <span aria-hidden="true">↗</span></button><button type="button" id="signup">Create account</button></div><p id="authMsg" class="small"></p><div class="secure-note">⌁ &nbsp; Your financial data stays private to your account.</div></div>
+</section>
 <main id="app" class="hidden"><div class="top" style="margin-top:22px"><div><h2 style="margin:0">Overview</h2><div id="today" class="muted small"></div></div><div class="rate" id="rate">Loading SAR → BDT rate…</div></div>
 <div class="grid"><div class="card"><div class="muted">Total balance</div><div class="metric" id="balance">SAR 0.00</div><div class="small" id="balanceBdt">৳0</div></div><div class="card"><div class="muted">Income</div><div class="metric" id="income">SAR 0.00</div><div class="small" id="incomeBdt">৳0</div></div><div class="card"><div class="muted">Expenses</div><div class="metric" id="expense">SAR 0.00</div><div class="small" id="expenseBdt">৳0</div></div><div class="card"><div class="muted">Transactions</div><div class="metric" id="count">0</div><div class="small">Cloud synced</div></div></div>
 <div class="layout"><section class="panel"><h3>Add transaction</h3><div class="formgrid"><select id="type"><option value="expense">Expense</option><option value="income">Income</option></select><input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount (SAR)"><input id="category" placeholder="Category (e.g. Food)"><input id="date" type="date"><input id="note" class="wide" placeholder="Note (optional)"></div><div class="actions"><button class="primary" id="add">Save transaction</button></div><p id="msg" class="small"></p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Monthly spending</h3><canvas id="chart" height="180"></canvas></section>
