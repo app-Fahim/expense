@@ -204,7 +204,33 @@ button{font-weight:700;letter-spacing:-.01em}
 .small,.muted{letter-spacing:.005em}
 @media(max-width:760px){.brand{font-size:23px!important}#app>.top h2{font-size:27px!important}.auth-form h2{font-size:33px}}
 </style>
-</head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
+<style id="verified-cream-font-fix">
+/* Final visual layer: overrides legacy premium styles on every screen */
+html,body{min-height:100%;background:#f5f0e5!important;color:#292d29!important}
+body:not(.dark){--bg:#f5f0e5!important;--panel:#fffdf7!important;--ink:#292d29!important;--muted:#77776c!important;--line:#e8dfcf!important;--accent:#c6a66b!important;--green:#315b48!important}
+body:not(.dark) .wrap{background:transparent!important}
+body:not(.dark) .auth{background:#fffdf7!important;border:1px solid #e8dfcf!important;border-radius:26px!important;box-shadow:0 18px 50px rgba(76,64,42,.09)!important}
+body:not(.dark) .auth-visual{background:linear-gradient(145deg,#f0e7d5,#e8ddc8)!important;color:#294b3a!important}
+body:not(.dark) .auth-visual h1,body:not(.dark) .auth-visual h1 em{color:#294b3a!important}
+body:not(.dark) .auth-visual>p{color:#657363!important}
+body:not(.dark) .auth-kicker,body:not(.dark) .auth-foot{color:#796b52!important}
+body:not(.dark) .auth-mark{background:#315b48!important;color:#fffdf7!important}
+body:not(.dark) .auth-form{background:#fffdf7!important;color:#292d29!important}
+body:not(.dark) .auth-form h2{color:#294b3a!important}
+body:not(.dark) .auth-form h2 span{color:#a17c43!important}
+body:not(.dark) .auth-form input,body:not(.dark) input,body:not(.dark) select,body:not(.dark) textarea{background:#fffdf7!important;color:#292d29!important;border-color:#e4dac8!important}
+body:not(.dark) button{background:#fffdf7!important;color:#315b48!important;border-color:#e4dac8!important}
+body:not(.dark) button.primary,body:not(.dark) .primary{background:#315b48!important;color:#fffdf7!important;border-color:#315b48!important}
+body:not(.dark) #app>.top{background:linear-gradient(115deg,#294b3a,#42664f)!important;color:#fffdf7!important}
+body:not(.dark) #app>.top h2{color:#fffdf7!important}
+body:not(.dark) #app .panel,body:not(.dark) #app .card{background:#fffdf7!important;border-color:#e8dfcf!important}
+body:not(.dark) #app h3{color:#31513f!important}
+body:not(.dark) .brand,body:not(.dark) #app h2,body:not(.dark) #app h3,body:not(.dark) .auth-form h2,body:not(.dark) .auth-visual h1{font-family:'DM Serif Display',Georgia,serif!important;font-weight:400!important}
+body,button,input,select,textarea{font-family:'DM Sans',Arial,sans-serif}
+body.dark{color-scheme:dark!important;background:#101a15!important;color:#edf3e9!important}
+body.dark .auth{background:#19271f!important;border-color:#35483a!important}
+body.dark .auth-visual{background:linear-gradient(145deg,#1c392b,#315b43)!important}
+</style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
   <div class="auth-form"><div class="form-tag">PERSONAL FINANCE SPACE</div><h2>Welcome back<span>.</span></h2><p class="muted">Sign in to pick up right where you left off.</p><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"><div class="actions"><button type="button" class="primary" id="signin">Sign in <span aria-hidden="true">↗</span></button><button type="button" id="signup">Create account</button></div><p id="authMsg" class="small"></p><div class="secure-note">⌁ &nbsp; Your financial data stays private to your account.</div></div>
