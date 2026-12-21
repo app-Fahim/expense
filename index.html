@@ -656,14 +656,30 @@ if(installAppButton){
  });
 }
 
-// Animated login QR: opens this exact app on a phone and highlights installation.
+// Login QR: initialize after the login DOM is ready; show a fallback immediately.
 (function setupLoginInstallQr(){
- const target=location.origin+location.pathname+'?install=1';
- const qr=$('loginInstallQr');
- if(qr){
-  if(window.QRCode){try{new QRCode(qr,{text:target,width:136,height:136,colorDark:'#142b27',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}catch(e){qr.innerHTML='';}}
-  if(!qr.querySelector('canvas')&&!qr.querySelector('img')){const img=document.createElement('img');img.alt='Scan to open Expense Manager';img.width=136;img.height=136;img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(target);img.onerror=()=>{qr.innerHTML='<a href="'+target+'" style="font-size:11px;color:#183323;text-align:center">Open app on phone</a>';};qr.appendChild(img);}
- }
+ const initQr=()=>{
+  const target=location.origin+location.pathname+'?install=1';
+  const qr=document.getElementById('loginInstallQr');
+  if(qr&&!qr.dataset.initialized){
+   qr.dataset.initialized='1';
+   const showFallback=()=>{
+    if(qr.querySelector('canvas,img'))return;
+    const img=document.createElement('img');
+    img.alt='Scan to open Expense Manager';img.width=136;img.height=136;
+    img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(target);
+    img.onerror=()=>{qr.innerHTML='<a href="'+target+'" style="font-size:11px;color:#183323;text-align:center">Open app on phone</a>';};
+    qr.appendChild(img);
+   };
+   if(window.QRCode){
+    try{new window.QRCode(qr,{text:target,width:136,height:136,colorDark:'#142b27',colorLight:'#ffffff',correctLevel:window.QRCode.CorrectLevel.M});}
+    catch(e){showFallback();}
+   }else{showFallback();}
+   if(!qr.querySelector('canvas,img'))showFallback();
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initQr,{once:true});
+ else initQr();
  const params=new URLSearchParams(location.search);
  if(params.get('install')==='1'){
   const notice=document.createElement('div');notice.className='install-qr-notice';notice.innerHTML='<div class="install-qr-text"><strong>Install Expense Manager</strong><span id="qrInstallHelp">The app is ready. Add it to your phone for quick access.</span></div><button type="button" id="qrInstallAction">Install</button><button type="button" class="install-qr-close" aria-label="Close install message">×</button>';
