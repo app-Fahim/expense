@@ -493,37 +493,6 @@ body.dark #app .module-nav button.active{background:linear-gradient(100deg,rgba(
 body.dark #app .module-nav button.active .nav-icon{background:linear-gradient(145deg,#367b4e,#4b9a62);color:white}
 @media(min-width:900px){#app{grid-template-columns:236px minmax(0,1fr)!important;column-gap:25px!important}#app .module-nav{min-height:calc(100vh - 36px)!important;top:18px!important}#app .module-nav button{min-height:54px!important}}
 @media(max-width:899px){#app .module-nav{border-radius:19px!important;padding:8px!important;gap:5px!important}#app .module-nav:before{display:none}#app .module-nav:after{display:none}#app .module-nav button{min-width:92px;min-height:58px!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;padding:5px!important;font-size:10px!important}#app .module-nav button .nav-icon{width:29px;height:29px}#app .module-nav button:after{display:none}}
-</style><style id="finance-sidebar-features">
-#app .app-workspace{display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
-#app .module-nav{position:sticky;top:16px;display:flex;flex-direction:column;gap:5px;margin:0;padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:23px;background:rgba(255,255,255,.32);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 14px 35px rgba(55,80,65,.08);max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
-#app .module-nav:before{content:"MONEY WORKSPACE";font-size:9px;letter-spacing:.16em;font-weight:900;color:var(--muted);padding:9px 10px 12px}
-#app .module-nav button{width:100%;min-height:43px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:11px;padding:9px 12px;border-radius:13px!important;font-size:12px;text-align:left}
-#app .module-nav button .nav-icon{width:24px;flex:0 0 24px;font-size:17px;text-align:center}
-#app .module-nav button.active{background:linear-gradient(140deg,rgba(255,255,255,.88),rgba(255,255,255,.45))!important;border-color:rgba(255,255,255,.78)!important;color:#315b48}
-#app .module-content{min-width:0}
-#app .module-content>.module-page{margin:0 0 20px}
-#app .module-page-title{margin-top:0}
-#app .feature-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#app .feature-form input,#app .feature-form select{width:100%;min-width:0}
-#app .feature-form .wide{grid-column:1/-1}
-#app .feature-list{display:grid;gap:9px;margin-top:15px}
-#app .feature-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.25)}
-#app .feature-row strong{display:block}
-#app .feature-row .small{display:block;margin-top:3px}
-#app .feature-progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:9px 0}
-#app .feature-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#16865f,#b8f58b)}
-#app .feature-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-#app .feature-kpi{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-#app .feature-kpi strong{display:block;font-size:19px;margin-top:5px}
-#app .feature-table{overflow:auto;margin-top:14px}
-#app .feature-table table{min-width:560px}
-#app .empty-note{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
-body.dark #app .module-nav{background:rgba(18,39,30,.78);border-color:rgba(205,235,216,.12)}
-body.dark #app .module-nav button{color:#dcebe0}
-body.dark #app .module-nav button.active{background:linear-gradient(140deg,rgba(63,99,75,.88),rgba(37,68,50,.85))!important;color:#e9f6df}
-body.dark #app .feature-row{background:rgba(255,255,255,.025)}
-@media(max-width:900px){#app .app-workspace{grid-template-columns:190px minmax(0,1fr);gap:12px}}
-@media(max-width:680px){#app .app-workspace{display:block;margin-top:12px}#app .module-nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:16px;padding:9px;border-radius:17px}#app .module-nav:before{grid-column:1/-1;padding:5px 8px 7px}#app .module-nav button{min-height:42px;padding:7px 8px;font-size:10px;gap:7px}#app .module-nav button .nav-icon{font-size:15px;width:20px;flex-basis:20px}#app .feature-form{grid-template-columns:1fr}#app .feature-form .wide{grid-column:auto}#app .feature-kpis{grid-template-columns:1fr 1fr}}
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">💠 Expense Manager</div><div class="muted">Your money, clearly organized</div></div><div class="actions"><button id="themeBtn">🌙 Theme</button><button id="logoutBtn" class="hidden">Log out</button></div></header>
 <section id="auth" class="panel auth">
   <div class="auth-visual"><div class="auth-orbit"></div><div class="auth-mark">✦</div><span class="auth-kicker">YOUR MONEY. YOUR MOMENTUM.</span><h1>Make every<br>riyal <em>count.</em></h1><p>One clear view of your income, spending and the goals ahead.</p><div class="auth-foot"><span class="live-dot"></span> PRIVATE · CLOUD SYNCED · READY WHEN YOU ARE</div></div>
@@ -668,8 +637,8 @@ function setupExpenseNavigation(){
  const nav=document.createElement('nav');nav.className='module-nav';nav.setAttribute('aria-label','Expense Manager sections');
  const entries=[['dashboard','⌂','Dashboard'],['transactions','↕','Transactions'],['dues','⇄','Due Manager'],['budget','◉','Smart Budget'],['recurring','↻','Recurring Expenses'],['comparison','⇄','Monthly Comparison'],['challenge','✦','Savings Challenge'],['reminders','◷','Payment Reminder'],['advanced-search','⌕','Advanced Search'],['net-worth','◇','Net Worth'],['yearly-report','▤','Yearly Report'],['no-spend','☼','No-Spend Calendar'],['calendar','▦','Financial Calendar'],['advisor','✧','Expense Advisor'],['report','▤','Monthly Reports']];
  entries.forEach(([id,icon,label])=>{const b=document.createElement('button');b.type='button';b.dataset.goModule=id;b.innerHTML='<span class="nav-icon">'+icon+'</span><span>'+label+'</span>';b.addEventListener('click',()=>go(id));nav.appendChild(b)});
- const workspace=document.createElement('div');workspace.className='app-workspace';const content=document.createElement('div');content.className='module-content';app.insertBefore(workspace,dashboard);workspace.appendChild(nav);workspace.appendChild(content);[...app.querySelectorAll('[data-module-page]')].forEach(p=>content.appendChild(p));
- function go(id){const pages=[...content.querySelectorAll('[data-module-page]')];if(!pages.some(p=>p.dataset.modulePage===id))id='dashboard';pages.forEach(p=>p.hidden=p.dataset.modulePage!==id);nav.querySelectorAll('button').forEach(b=>{let active=b.dataset.goModule===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});if(['calendar','advisor','report','comparison'].includes(id))renderExtras();if(id==='dues')renderDues();if(id==='dashboard'){render();updateDashboardComparison()}renderFeaturePages()}
+ app.insertBefore(nav,dashboard);
+ function go(id){const pages=[...app.querySelectorAll('[data-module-page]')];if(!pages.some(p=>p.dataset.modulePage===id))id='dashboard';pages.forEach(p=>p.hidden=p.dataset.modulePage!==id);nav.querySelectorAll('button').forEach(b=>{let active=b.dataset.goModule===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});if(['calendar','advisor','report','comparison'].includes(id))renderExtras();if(id==='dues')renderDues();if(id==='dashboard'){render();updateDashboardComparison()}renderFeaturePages()}
  nav.dataset.ready='yes';app.goExpenseModule=go;wireFeatureActions();go('dashboard');
 }
 function updateDashboardComparison(){
